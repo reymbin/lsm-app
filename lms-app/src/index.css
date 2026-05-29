@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f7f4ed;
+  --color-charcoal: #1c1c1c;
+  --color-charcoal-100: #1c1c1c;
+  --color-charcoal-83: rgba(28,28,28,0.83);
+  --color-charcoal-82: rgba(28,28,28,0.82);
+  --color-charcoal-40: rgba(28,28,28,0.4);
+  --color-charcoal-4: rgba(28,28,28,0.04);
+  --color-charcoal-3: rgba(28,28,28,0.03);
+  --color-offwhite: #fcfbf8;
+  --color-muted: #5f5f5d;
+  --color-borderlight: #eceae4;
+  --color-ringblue: rgba(59,130,246,0.5);
+
+  --font-sans: "Camera Plain Variable", ui-sans-serif, system-ui, sans-serif;
+  
+  --shadow-insetdark: rgba(255,255,255,0.2) 0px 0.5px 0px 0px inset, rgba(0,0,0,0.2) 0px 0px 0px 0.5px inset, rgba(0,0,0,0.05) 0px 1px 2px 0px;
+  --shadow-focuswarm: rgba(0,0,0,0.1) 0px 4px 12px;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    background-color: var(--color-charcoal);
+    color: var(--color-offwhite);
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    box-shadow: var(--shadow-insetdark);
+    transition-property: all;
+    transition-duration: 200ms;
+  }
+  .btn-primary:active {
+    opacity: 0.8;
+  }
+  .btn-primary:focus {
+    outline: none;
+    box-shadow: var(--shadow-focuswarm);
+    --tw-ring-color: var(--color-ringblue);
+    --tw-ring-offset-width: 2px;
+    --tw-ring-offset-color: var(--color-cream);
+    box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--shadow-focuswarm);
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--color-charcoal);
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    border: 1px solid var(--color-charcoal-40);
+    transition-property: all;
+    transition-duration: 200ms;
+  }
+  .btn-ghost:active {
+    opacity: 0.8;
+  }
+  .btn-ghost:focus {
+    outline: none;
+    box-shadow: var(--shadow-focuswarm);
+  }
+
+  .btn-surface {
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    transition-property: all;
+    transition-duration: 200ms;
+  }
+  .btn-surface:active {
+    opacity: 0.8;
+  }
+
+  .btn-pill {
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    border-radius: 9999px;
+    box-shadow: var(--shadow-insetdark);
+    opacity: 0.5;
+    transition-property: all;
+    transition-duration: 200ms;
+  }
+  .btn-pill:active {
+    opacity: 0.8;
+  }
+
+  /* Cards */
+  .card-std {
+    background-color: var(--color-cream);
+    border: 1px solid var(--color-borderlight);
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+  .card-compact {
+    background-color: var(--color-cream);
+    border: 1px solid var(--color-borderlight);
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+  .card-featured {
+    background-color: var(--color-cream);
+    border: 1px solid var(--color-borderlight);
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+
+  /* Inputs */
+  .input-std {
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    border: 1px solid var(--color-borderlight);
+    border-radius: 0.375rem;
+    padding: 0.5rem 0.75rem;
+    outline: none;
+    transition-property: all;
+    transition-duration: 200ms;
+  }
+  .input-std:focus {
+    box-shadow: 0 0 0 2px var(--color-ringblue);
+  }
+  .input-std::placeholder {
+    color: var(--color-muted);
+  }
+}
